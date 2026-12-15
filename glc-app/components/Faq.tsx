@@ -13,7 +13,7 @@ const Faq = ({ title, content, children }: FaqProps) => {
   const panelId = useId();
 
   return (
-    <div className={`faq px-12 py-4 mb-4 rounded-3xl transition-all duration-500 ${isOpen ? 'bg-white' : ''}`}>
+    <div className={`faq px-12 py-4 mb-4 rounded-3xl transition-colors duration-500 motion-reduce:transition-none ${isOpen ? 'bg-white' : ''}`}>
       <h3 className="text-2xl md:text-3xl mb-4">
         <button
           type="button"
@@ -25,8 +25,14 @@ const Faq = ({ title, content, children }: FaqProps) => {
           {title}
         </button>
       </h3>
-      <div id={panelId} className={styles.faq__content} hidden={!isOpen}>
-        <p className="text-lg">{content}{children}</p>
+      <div
+        id={panelId}
+        inert={!isOpen}
+        className={`grid transition-[grid-template-rows,opacity] duration-500 motion-reduce:transition-none ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'} ${styles.faq__content}`}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <p className="text-lg">{content}{children}</p>
+        </div>
       </div>
     </div>
   );
